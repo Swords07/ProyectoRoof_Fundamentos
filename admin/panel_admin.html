@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrativo - RoofBot</title>
+</head>
+<body>
+  <!-- Módulo RF-08: Inicio de Sesión del Personal -->
+  <section id="login-admin">
+    <h2>Acceso Personal RoofBot</h2>
+    <form id="form-login">
+      <input type="text" id="usuario" placeholder="Usuario" required>
+      <input type="password" id="password" placeholder="Contraseña" required>
+      <button type="submit">Iniciar Sesión</button>
+    </form>
+  </section>
+
+  <!-- Panel Principal (Oculto hasta iniciar sesión) -->
+  <main id="dashboard-admin" style="display: none;">
+    <nav>
+      <button onclick="mostrarVista('menu')">Editar Menú (CRUD)</button>
+      <button onclick="mostrarVista('historial')">Historial de Ventas</button>
+    </nav>
+
+    <!-- Módulo RF-07: Gestión CRUD del Menú -->
+    <section id="vista-menu">
+      <h3>Gestión del Menú Diario</h3>
+      <form id="form-producto">
+        <input type="text" id="nombre-platillo" placeholder="Nombre del platillo" required>
+        <input type="number" id="precio-platillo" placeholder="Precio ($)" step="0.50" required>
+        <button type="submit">Agregar al Menú</button>
+      </form>
+      <ul id="lista-menu"></ul>
+    </section>
+
+    <!-- Módulo RF-09: Consulta de Historial -->
+    <section id="vista-historial" style="display: none;">
+      <h3>Historial de Pedidos Confirmados</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha/Hora</th>
+            <th>Cliente</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-historial"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    function mostrarVista(vista) {
+      document.getElementById('vista-menu').style.display = vista === 'menu' ? 'block' : 'none';
+      document.getElementById('vista-historial').style.display = vista === 'historial' ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
